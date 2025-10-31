@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% for order in orders %}
+<p>order no: {{order.id }}</p>
+<p>Total: Rs.{{ order.total_price }}</p>
+{% endfor %}
+{% endblock %}

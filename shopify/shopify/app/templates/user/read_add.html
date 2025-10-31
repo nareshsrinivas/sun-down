@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% for add in obj %}
+<div class="col-sm-9 offset-sm-1">
+   <div class="row">
+    <div class="col-sm-3" style="margin-top:20px;">
+     <div class="card">
+      <div class="card-body">
+       <h5>Address 1</h5>
+       <p>Name: {{add.name}}</p>
+       <p>{{add.locality}}</p>
+       <p>{{add.city}}</p>
+       <p>{{add.pincode}}{{add.state}}</p>
+        <p><button><a href="{% url 'app:update_add' add.pk%}">update</a></button>
+        <button><a href="{% url 'app:delete_add' add.pk%}">Delete</a></button></p>
+      </div>
+     </div>
+    </div>
+   </div>
+</div>
+{% endfor %}
+{% endblock %}

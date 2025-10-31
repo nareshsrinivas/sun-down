@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% if request.session.is_log_in %}
+<h4>{{user.username}}</h4>
+<h4>{{user.email}}</h4>
+<button><a href="{% url 'app:show_prod' %}">Back</a></button>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+<style>.Product{
+display:flex;
+flex-direction:row;
+}</style>
+{% block content %}
+<form method="post" action="{% url 'app:confirm_order' order.id %}" enctype="multipart/form-data">
+
+<h2>Order #{{ order.id }}</h2>
+    {% csrf_token %}
+    {% for item in order.items.all %}
+
+        <div class="Product">
+        <div class="col-md-3" >
+                    <div class="product-card">
+                        <div class="product-card-img">
+                            <img src="{{item.product.product_image.url }}" alt="{{item.product.title}}" width="100px" height="200px">
+                        </div>
+                        <div class="product-card-body">
+                            <p class="product-brand">{{item.product.brand}}</p>
+                            <h5 class="product-name">
+                               <a href="">
+                                    {{item.product.title}}
+                               </a>
+                            </h5>
+                            <div>
+                                <span class="original-price">Price:-{{item.product.discounted_price }}</span>
+                                <span class="original-price">Quantity:-{{item.quantity }}</span>
+                                <span class="original-price">{{item.total_price }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    {% endfor %}
+
+
+<p>Total: ${{ order.total_price }}</p>
+<input type="submit" value="Continue">&nbsp;&nbsp;&nbsp;&nbsp;<button><a href="{% url 'app:show_prod' %}" class="text-dark" >ShopAgain</a></button>
+</form>
+{% endblock %}

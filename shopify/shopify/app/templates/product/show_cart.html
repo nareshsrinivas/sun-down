@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_tags %}
+{% block content %}
+
+<h1>Your Cart</h1>
+{% if cart.items.count == 0 %}
+    <p>Your cart is empty.</p>
+{% else %}
+    <ul>
+    {% for item in cart.items.all %}
+
+        <li>{{ item.product.title }} x {{ item.quantity }}-{% with total_price=item.product.discounted_price|multiply:item.quantity %}
+    <p>Total Price: {{ total_price }}</p>
+{% endwith %}</p></p>
+
+</li>
+    {% endfor %}
+    </ul>
+    <p>Total: ${{ total_price }}</p>
+    <a href="{% url 'app:place_order' %}">Place Order</a>
+{% endif %}
+{% endblock %}
